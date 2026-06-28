@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Collection Detail | MUSE SELECT</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MUSE SELECT</p>
+      </div>
+      <nav aria-label="Collection navigation">
+        <a href="index.html">Back</a>
+        <a href="#products">Products</a>
+        <a href="#filters">Filters</a>
+      </nav>
+    </header>
+
+    <main class="detail-main">
+      <section class="detail-hero">
+        <div>
+          <p class="eyebrow" id="collectionLabel">Collection</p>
+          <h1 id="collectionTitle">Made for Your Audience</h1>
+          <p id="collectionIntro">Daily picks with strong sell-through potential.</p>
+        </div>
+      </section>
+
+      <section class="plp-layout" aria-label="Collection product listing">
+        <aside id="filters" class="filter-sidebar" aria-label="Collection filters">
+          <div class="filter-sidebar-head">
+            <h2>Filter By</h2>
+            <button id="resetFilters" type="button">Clear All</button>
+          </div>
+
+          <div class="filter-group">
+            <h3>Category</h3>
+            <div class="category-tabs" role="group" aria-label="Category">
+              <button class="active" type="button" data-category="All">All</button>
+              <button type="button" data-category="Clothing">Clothing</button>
+              <button type="button" data-category="Shoes">Shoes</button>
+              <button type="button" data-category="Bags">Bags</button>
+              <button type="button" data-category="Accessories">Accessories</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Price</h3>
+            <select id="priceFilter">
+              <option value="all">All prices</option>
+              <option value="under100">Under $100</option>
+              <option value="100to200">$100 - $200</option>
+              <option value="over200">$200+</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <h3>Commission</h3>
+            <select id="commissionFilter">
+              <option value="all">All commission</option>
+              <option value="15">15%+</option>
+              <option value="18">18%+</option>
+              <option value="20">20%+</option>
+            </select>
+          </div>
+
+          <label class="checkbox-filter">
+            <input id="hotOnly" type="checkbox" />
+            Hot sellers only
+          </label>
+        </aside>
+
+        <section class="product-area">
+          <div class="product-toolbar">
+            <p id="resultCount">0 products</p>
+            <div class="mobile-filter-actions">
+              <button id="filterToggle" type="button">Filter</button>
+            </div>
+            <label>
+              Sort By
+              <select id="sortSelect">
+                <option value="recommended">Recommended</option>
+                <option value="sales">Best sellers</option>
+                <option value="commission">Highest commission</option>
+                <option value="priceLow">Price low to high</option>
+                <option value="priceHigh">Price high to low</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="mobile-filter-panel" id="filterPanel" hidden>
+            <div class="category-tabs" role="group" aria-label="Mobile category">
+            <button class="active" type="button" data-category="All">All</button>
+            <button type="button" data-category="Clothing">Clothing</button>
+            <button type="button" data-category="Shoes">Shoes</button>
+            <button type="button" data-category="Bags">Bags</button>
+            <button type="button" data-category="Accessories">Accessories</button>
+            </div>
+            <select id="mobilePriceFilter" aria-label="Mobile price filter">
+              <option value="all">All prices</option>
+              <option value="under100">Under $100</option>
+              <option value="100to200">$100 - $200</option>
+              <option value="over200">$200+</option>
+            </select>
+            <select id="mobileCommissionFilter" aria-label="Mobile commission filter">
+              <option value="all">All commission</option>
+              <option value="15">15%+</option>
+              <option value="18">18%+</option>
+              <option value="20">20%+</option>
+            </select>
+            <label class="checkbox-filter">
+              <input id="mobileHotOnly" type="checkbox" />
+              Hot sellers only
+            </label>
+            <button id="mobileResetFilters" type="button">Clear All</button>
+          </div>
+
+          <div class="detail-product-grid" id="productGrid" aria-label="Collection products"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="collection.js"></script>
+  </body>
+</html>
